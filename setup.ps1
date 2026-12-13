@@ -133,7 +133,7 @@ if ($Mode -or $DevRoot) {
     $rewire = $true
 } elseif (-not (Test-Path $modeFile) -and -not $nonInteractive) {
     Write-Host '  Rules file: [c]lassic — GRIMDEX.md is the rules file, projects point at it (default)'
-    Write-Host '              [a]gents  — AGENTS.md carries the law; CLAUDE.md imports it, other tool files redirect'
+    Write-Host '              [a]gents  — AGENTS.md carries the law; no CLAUDE.md (Claude reads AGENTS.md), other tool files redirect'
     $a = Read-Host '  Which? [c/a]'
     $picked = if ($a -match '^[Aa]') { 'agents' } else { 'classic' }
     $d = Read-Host "  Dev root (the main level every project lives under) [$($cur.dev_root)]"

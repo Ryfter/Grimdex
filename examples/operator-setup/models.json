@@ -7,11 +7,11 @@
       ],
       "tier": "build",
       "availability": {
-        "state": "out",
-        "as_of": "2026-10-05T06:51:29Z",
+        "state": "available",
+        "as_of": "2026-11-10T22:51:38Z",
         "window": "weekly",
         "source": "manual",
-        "detail": "out of tokens (the operator 2026-10-05); reset time unknown"
+        "detail": "tokens refilled (the operator 2026-11-10)"
       },
       "note": "Re-seated 2026-09-02 (grimdex-d037): was default bulk builder, now the code-review seat + a voice in the BIG-planning consensus panel. Its strength is catching problems, not grinding volume. Coding Agent Index v1.4: Grok 4.5 high = 64 (4 below Opus 5). Headless: `grok -p`; mind the inline-quoting footgun (routing.md)."
     },
@@ -282,7 +282,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-10-25T20:59:51Z",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -362,20 +362,20 @@
         "zdr": "UNVERIFIED for Command Code routing; confirm retention before sending private-repo contents"
       },
       "offer": {
-        "coding_index": 58.6,
+        "deal_label": "50% off",
+        "checked_at": "2026-12-12T13:11:05Z",
         "deal_percent": 50.0,
-        "checked_at": "2026-10-25T20:59:51Z",
-        "input_cost": 0.3,
-        "term": "",
         "free": false,
         "output_cost": 1.2,
-        "deal_label": "50% off"
+        "input_cost": 0.3,
+        "term": "",
+        "coding_index": null
       },
       "trial": {
-        "at": "2026-10-20T12:11:05Z",
         "total": 35,
-        "seconds": 26.5,
-        "passed": 35
+        "passed": 34,
+        "at": "2026-12-10T13:11:05Z",
+        "seconds": 73.7
       }
     },
     "mimo-pro": {
@@ -442,11 +442,11 @@
       ],
       "tier": "cheap",
       "availability": {
-        "state": "available",
-        "as_of": "2026-10-01T06:30:00Z",
+        "state": "out",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
-        "source": "manual",
-        "detail": "added 2026-10-01, not yet trialled"
+        "source": "atomickestrel",
+        "detail": "Command Code promo ended"
       },
       "pool": "FREE (Command Code zero-billing listing); consumes no metered pool",
       "note": "Poolside Laguna S 2.1 (free slug) via Command Code: FREE open-weight agentic coding and long-horizon work. 'Free while capacity lasts' — capacity-limited and may vanish without notice; the AK fleet check `kes commandcode` reports when a free slug disappears. Not yet trialled.",
@@ -483,7 +483,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-10-25T20:59:51Z",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -522,7 +522,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-10-25T20:59:51Z",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -573,35 +573,35 @@
       "invoke": "cli:cmd",
       "tier": "cheap",
       "trial": {
-        "at": "2026-10-15T12:11:05Z",
         "total": 35,
-        "seconds": 121.9,
-        "passed": 35
+        "passed": 35,
+        "at": "2026-12-10T13:11:05Z",
+        "seconds": 73.9
       },
       "pool": "Command Code GOAT credits; Contributor tier is ~95% off list ($0.10/$0.20 per 1M in/out vs $1.25/$4.25)",
       "note": "Meta Muse Spark 1.3, Contributor tier (prompts help train the model; the operator approved 2026-10-01: he likes Meta Muse and is happy to contribute). Page indexes: intelligence 48.1 (highest listed, above GPT-5.6 Sol 47.0), coding 75.8. Trial 2026-10-01: 26/26 + 9/9 hidden tests, the best of four models tried, and the fastest (39 s, 44 s); about 2 cents for both tasks.",
       "invoke_args": "cmd -p -m meta/muse-spark-1.3-contributor --yolo -t --no-session --skip-onboarding --no-auto-update   (prompt on stdin)",
       "offer": {
-        "coding_index": null,
+        "deal_label": "Contributor",
+        "checked_at": "2026-12-12T13:11:05Z",
         "deal_percent": 92.0,
-        "checked_at": "2026-10-25T20:59:51Z",
-        "input_cost": 0.1,
-        "term": "",
         "free": false,
         "output_cost": 0.2,
-        "deal_label": "Contributor"
+        "input_cost": 0.1,
+        "term": "",
+        "coding_index": null
       }
     },
     "muse-spark-1-2-contributor": {
       "offer": {
-        "coding_index": null,
+        "deal_label": "Contributor",
+        "checked_at": "2026-12-12T13:11:05Z",
         "deal_percent": 92.0,
-        "checked_at": "2026-10-25T20:59:51Z",
-        "input_cost": 0.1,
-        "term": "",
         "free": false,
         "output_cost": 0.2,
-        "deal_label": "Contributor"
+        "input_cost": 0.1,
+        "term": "",
+        "coding_index": null
       },
       "note": "Discovered by kes commandcode 2026-10-05: Muse Spark 1.2 Contributor (Meta)",
       "invoke": "cli:cmd",
@@ -612,10 +612,10 @@
       "invoke_args": "cmd -p -m meta/muse-spark-1.2-contributor --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "tier": "cheap",
       "trial": {
-        "at": "2026-10-19T12:11:05Z",
         "total": 35,
-        "seconds": 137.6,
-        "passed": 35
+        "passed": 35,
+        "at": "2026-12-08T13:11:04Z",
+        "seconds": 100.5
       },
       "model_pin": {
         "default": "meta/muse-spark-1.2-contributor",
@@ -684,21 +684,21 @@
     },
     "glyph-cluster": {
       "offer": {
-        "coding_index": null,
+        "deal_label": "Free",
+        "checked_at": "2026-12-12T13:11:05Z",
         "deal_percent": 100.0,
-        "checked_at": "2026-10-25T20:59:51Z",
-        "input_cost": 0.0,
-        "term": "while the stealth preview lasts",
         "free": true,
         "output_cost": 0.0,
-        "deal_label": "Free"
+        "input_cost": 0.0,
+        "term": "while the stealth preview lasts",
+        "coding_index": null
       },
       "tier": "cheap",
       "trial": {
-        "at": "2026-10-15T21:04:50Z",
         "total": 35,
-        "seconds": 333.4,
-        "passed": 26
+        "passed": 35,
+        "at": "2026-12-07T13:11:06Z",
+        "seconds": 212.3
       },
       "invoke": "cli:cmd",
       "note": "Discovered by kes commandcode 2026-10-09: Glyph Cluster (Stealth)",
@@ -739,7 +739,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-10-25T20:59:51Z",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -793,6 +793,13 @@
       "model_pin": {
         "default": "reflection/beam:free",
         "source": "backfilled from invoke_args 2026-10-21 (grimdex-d038 revisit)"
+      },
+      "availability": {
+        "state": "out",
+        "as_of": "2026-12-12T13:11:05Z",
+        "window": "none",
+        "source": "atomickestrel",
+        "detail": "Command Code promo ended"
       }
     },
     "minimax-m3-1-flash": {
@@ -826,7 +833,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-10-25T20:59:51Z",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -862,11 +869,286 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-10-25T20:59:51Z",
+        "as_of": "2026-12-12T13:11:05Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
       }
+    },
+    "crouton-alpha": {
+      "model_pin": {
+        "default": "stealth/crouton-alpha"
+      },
+      "invoke": "cli:cmd",
+      "tier": "cheap",
+      "note": "Discovered by kes commandcode 2026-11-10: Crouton Alpha (Stealth)",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ],
+      "invoke_args": "cmd -p -m stealth/crouton-alpha --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "offer": {
+        "free": true,
+        "checked_at": "2026-11-10T13:11:05Z",
+        "term": "while the stealth preview lasts",
+        "deal_label": "Free",
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "deal_percent": 100.0,
+        "coding_index": null
+      },
+      "availability": {
+        "state": "out",
+        "as_of": "2026-12-12T13:11:05Z",
+        "window": "none",
+        "source": "atomickestrel",
+        "detail": "Command Code promo ended"
+      }
+    },
+    "inkling-2-small": {
+      "offer": {
+        "deal_percent": 100.0,
+        "coding_index": null,
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-11-14T13:11:04Z",
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "term": "while the free tier lasts"
+      },
+      "trial": {
+        "total": 35,
+        "at": "2026-11-13T13:11:02Z",
+        "seconds": 57.8,
+        "passed": 35
+      },
+      "invoke_args": "cmd -p -m thinkingmachines/inkling-2-small:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ],
+      "model_pin": {
+        "default": "thinkingmachines/inkling-2-small:free"
+      },
+      "note": "Discovered by kes commandcode 2026-11-13: Inkling 2 Small (Thinking Machines)",
+      "invoke": "cli:cmd",
+      "tier": "cheap",
+      "availability": {
+        "state": "out",
+        "as_of": "2026-12-12T13:11:05Z",
+        "window": "none",
+        "source": "atomickestrel",
+        "detail": "Command Code promo ended"
+      }
+    },
+    "tinsel-alpha": {
+      "model_pin": {
+        "default": "stealth/tinsel-alpha:free"
+      },
+      "note": "Discovered by kes commandcode 2026-12-07: Tinsel Alpha (Stealth)",
+      "trial": {
+        "passed": 35,
+        "seconds": 57.1,
+        "total": 35,
+        "at": "2026-12-07T13:11:06Z"
+      },
+      "tier": "cheap",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ],
+      "offer": {
+        "coding_index": null,
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "free": true,
+        "deal_label": "Free",
+        "deal_percent": 100.0,
+        "term": "while the stealth preview lasts",
+        "checked_at": "2026-12-09T13:11:02Z"
+      },
+      "invoke": "cli:cmd",
+      "invoke_args": "cmd -p -m stealth/tinsel-alpha:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "availability": {
+        "state": "out",
+        "as_of": "2026-12-12T13:11:05Z",
+        "window": "none",
+        "source": "atomickestrel",
+        "detail": "Command Code promo ended"
+      }
+    },
+    "flint-v1-1": {
+      "model_pin": {
+        "default": "recursive/flint-v1.1:free"
+      },
+      "note": "Discovered by kes commandcode 2026-12-07: Flint 1.1 (Recursive)",
+      "trial": {
+        "total": 35,
+        "passed": 26,
+        "at": "2026-12-07T13:11:06Z",
+        "seconds": 319.8
+      },
+      "tier": "cheap",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ],
+      "offer": {
+        "deal_label": "Free",
+        "checked_at": "2026-12-12T13:11:05Z",
+        "deal_percent": 100.0,
+        "free": true,
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "term": "while the free tier lasts",
+        "coding_index": null
+      },
+      "invoke": "cli:cmd",
+      "invoke_args": "cmd -p -m recursive/flint-v1.1:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)"
+    },
+    "beam-contributor": {
+      "model_pin": {
+        "default": "reflection/beam-contributor:free"
+      },
+      "note": "Discovered by kes commandcode 2026-12-07: Beam 1.0 Contributor (Reflection AI)",
+      "tier": "cheap",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ],
+      "offer": {
+        "deal_label": "Free",
+        "checked_at": "2026-12-12T13:11:05Z",
+        "deal_percent": 100.0,
+        "free": true,
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "term": "while the free tier lasts",
+        "coding_index": null
+      },
+      "invoke": "cli:cmd",
+      "invoke_args": "cmd -p -m reflection/beam-contributor:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "trial": {
+        "total": 35,
+        "passed": 35,
+        "at": "2026-12-08T13:11:04Z",
+        "seconds": 93.3
+      }
+    },
+    "subq-savant-1-4": {
+      "model_pin": {
+        "default": "subquadratic/subq-savant-1.4"
+      },
+      "note": "Discovered by kes commandcode 2026-12-07: SubQ Savant 1.4 (Subquadratic)",
+      "tier": "cheap",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ],
+      "offer": {
+        "deal_label": "Free",
+        "checked_at": "2026-12-12T13:11:05Z",
+        "deal_percent": 100.0,
+        "free": true,
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "term": "until 00:00 UTC on December 13",
+        "coding_index": null
+      },
+      "invoke": "cli:cmd",
+      "invoke_args": "cmd -p -m subquadratic/subq-savant-1.4 --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "trial": {
+        "total": 35,
+        "passed": 35,
+        "at": "2026-12-09T13:11:02Z",
+        "seconds": 157.7
+      },
+      "availability": {
+        "state": "out",
+        "as_of": "2026-12-12T13:11:05Z",
+        "window": "none",
+        "source": "atomickestrel",
+        "detail": "Command Code promo ended"
+      }
+    },
+    "crux-alpha": {
+      "invoke": "cli:cmd",
+      "model_pin": {
+        "default": "stealth/crux-alpha:free"
+      },
+      "note": "Discovered by kes commandcode 2026-12-09: Crux Alpha (Stealth)",
+      "tier": "cheap",
+      "invoke_args": "cmd -p -m stealth/crux-alpha:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "offer": {
+        "deal_label": "Free",
+        "checked_at": "2026-12-12T13:11:05Z",
+        "deal_percent": 100.0,
+        "free": true,
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "term": "while the stealth preview lasts",
+        "coding_index": null
+      },
+      "trial": {
+        "total": 35,
+        "passed": 35,
+        "at": "2026-12-09T13:11:02Z",
+        "seconds": 954.0
+      },
+      "roles": [
+        "bulk-code",
+        "draft"
+      ]
+    },
+    "muse-ember-1-1": {
+      "invoke": "cli:cmd",
+      "model_pin": {
+        "default": "meta/muse-ember-1.1:free"
+      },
+      "note": "Discovered by kes commandcode 2026-12-09: Muse Ember 1.1 (Meta). the operator 2026-12-09: Ember 1.1 is free for the moment; also reachable through the Muse CLI (worker muse-cli-ember).",
+      "tier": "cheap",
+      "invoke_args": "cmd -p -m meta/muse-ember-1.1:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
+      "offer": {
+        "deal_label": "Free",
+        "checked_at": "2026-12-12T13:11:05Z",
+        "deal_percent": 100.0,
+        "free": true,
+        "output_cost": 0.0,
+        "input_cost": 0.0,
+        "term": "until December 15",
+        "coding_index": null
+      },
+      "trial": {
+        "total": 35,
+        "passed": 35,
+        "at": "2026-12-09T13:11:02Z",
+        "seconds": 69.7
+      },
+      "roles": [
+        "bulk-code",
+        "draft"
+      ]
+    },
+    "muse-cli-ember": {
+      "invoke": "cli:muse",
+      "model_pin": {
+        "default": "muse-ember-1.1"
+      },
+      "tier": "cheap",
+      "invoke_args": "muse exec --trust-workspace --model muse-ember-1.1 --prompt-file <file>   (headless; --json for JSONL events)",
+      "note": "Meta's own Muse Code CLI (1.4.28, ~/.local/bin/muse), installed by the operator 2026-12-09. the operator: Ember 1.1 is free for the moment (the Command Code listing says free until December 15). Catalog: muse-wonder-1.0, muse-ember-1.1/1.0, muse-spark-1.3(-contributor), muse-spark-1.2(-contributor). Smoke test 2026-12-09 FAILED: API 402 'Billing verification failed' (team billing issue at dev.meta.ai/billing); `muse usage` -> no_allowance. Not in builder_chain until a call succeeds; until then use muse-ember-1-1 via cmd.",
+      "offer": {
+        "free": true,
+        "input_cost": 0.0,
+        "output_cost": 0.0,
+        "term": "free for the moment (the operator 2026-12-09); cmd listing says until December 15",
+        "checked_at": "2026-12-09"
+      },
+      "status": "blocked: Meta API billing verification (402) on 2026-12-09",
+      "roles": [
+        "bulk-code",
+        "draft"
+      ]
     }
   },
   "policy": {

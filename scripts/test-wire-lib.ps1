@@ -165,6 +165,34 @@ foreach ($leaf in 'GEMINI.md', 'GROK.md', '.cursorrules') {
 Assert 'agents: copilot redirects' ([IO.File]::ReadAllText((Join-Path $p1 '.github' 'copilot-instructions.md')).Contains('are in `AGENTS.md`'))
 Assert 'agents: re-run is idempotent' (-not (@(Install-GrimdexPointers -ProjectDir $p1 -GrimdexPath $gRoot -Mode agents) | Where-Object action -ne 'unchanged'))
 
+# agents mode never creates CLAUDE.md (any CLAUDE.md stops Claude Code reading AGENTS.md)
+$isoRoot = Join-Path ([System.IO.Path]::GetTempPath()) "grimdex-agents-$PID"; New-Item -ItemType Directory -Force -Path $isoRoot | Out-Null
+$fresh = Join-Path $isoRoot 'fresh'; New-Item -ItemType Directory -Force -Path $fresh | Out-Null
+$r = @(Install-GrimdexPointers -ProjectDir $fresh -GrimdexPath $gRoot -Mode agents)
+Assert 'agents fresh: no CLAUDE.md created' (-not (Test-Path (Join-Path $fresh 'CLAUDE.md')))
+Assert 'agents fresh: other five files created' ($r.Count -eq 5 -and -not ($r | Where-Object action -ne 'created'))
+# a CLAUDE.md that is only the old stub is removed; a re-run is then a no-op
+$stubDir = Join-Path $isoRoot 'stubbed'; New-Item -ItemType Directory -Force -Path $stubDir | Out-Null
+[IO.File]::WriteAllText((Join-Path $stubDir 'CLAUDE.md'), "<!-- grimdex:start -->`n@AGENTS.md`n<!-- grimdex:end -->`n", $utf8)
+$r = @(Install-GrimdexPointers -ProjectDir $stubDir -GrimdexPath $gRoot -Mode agents)
+Assert 'agents stub: stub-only CLAUDE.md removed' (-not (Test-Path (Join-Path $stubDir 'CLAUDE.md')) -and ($r | Where-Object action -eq 'removed').Count -eq 1)
+Assert 'agents stub: re-run idempotent' (-not (@(Install-GrimdexPointers -ProjectDir $stubDir -GrimdexPath $gRoot -Mode agents) | Where-Object action -ne 'unchanged'))
+Assert 'stub-only: hand content is not stub-only' (-not (Test-GrimdexStubOnly -File (Join-Path $p1 'CLAUDE.md')))
+Remove-Item -Recurse -Force $isoRoot
+
+# hidden-AGENTS.md detector
+$hid = Join-Path ([System.IO.Path]::GetTempPath()) "grimdex-hidden-$PID"; New-Item -ItemType Directory -Force -Path $hid | Out-Null
+foreach ($n in 'ok-import', 'ok-agents-only', 'bad-claude', 'bad-local', 'no-agents') { New-Item -ItemType Directory -Force -Path (Join-Path $hid $n) | Out-Null }
+foreach ($n in 'ok-import', 'ok-agents-only', 'bad-claude', 'bad-local') { [IO.File]::WriteAllText((Join-Path $hid $n 'AGENTS.md'), "# a`n", $utf8) }
+[IO.File]::WriteAllText((Join-Path $hid 'ok-import' 'CLAUDE.md'), "# notes`n@AGENTS.md`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $hid 'bad-claude' 'CLAUDE.md'), "# my own guide, no import`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $hid 'bad-local' 'CLAUDE.local.md'), "personal notes`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $hid 'no-agents' 'CLAUDE.md'), "# claude only`n", $utf8)
+$hidden = @(Find-GrimdexHiddenAgents -DevRoot $hid | ForEach-Object { "$($_.project):$($_.file)" } | Sort-Object)
+Assert 'hidden: flags CLAUDE.md and CLAUDE.local.md without import' (($hidden -join ',') -eq 'bad-claude:CLAUDE.md,bad-local:CLAUDE.local.md')
+Assert 'hidden: exclude skips a folder' (@(Find-GrimdexHiddenAgents -DevRoot $hid -Exclude 'bad-claude', 'bad-local').Count -eq 0)
+Remove-Item -Recurse -Force $hid
+
 Assert 'stamp: current' ((Test-GrimdexStamp -ProjectDir $p1 -GrimdexRoot $gRoot) -eq 'current')
 Set-Laws "## The law`n`n1. **Rule one, revised.**"
 Assert 'stamp: stale after the law changes' ((Test-GrimdexStamp -ProjectDir $p1 -GrimdexRoot $gRoot) -eq 'stale')

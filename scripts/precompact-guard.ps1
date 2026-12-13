@@ -4,7 +4,9 @@ Set-StrictMode -Version Latest
 # precompact-guard.ps1 — Claude Code PreCompact hook entry point.
 # Reads the hook JSON on stdin, resolves the git repo at `cwd`, and blocks the compaction
 # (exit 2 + {"decision":"block","reason":...}) when a closeout is still pending — so context
-# is never compressed with uncommitted/unpushed work. Fires on both /compact and auto-compact.
+# is never compressed with uncommitted/unpushed work. Wire it to the `manual` trigger only;
+# precompact-snapshot.ps1 covers `auto` (it never blocks). Through pwsh-guard.py it needs
+# --may-block, or the wrapper turns the exit 2 into an allow.
 # Fail-safe: any error, missing/garbled input, or non-repo path -> exit 0 (allow), never wedge.
 #
 # Wiring (settings.json, hooks.PreCompact):
@@ -27,7 +29,10 @@ try {
     $status = Get-CloseoutStatus -RepoRoot $cwd
     if ($status.Clean) { exit 0 }
 
+    # Exit 2 is the block; Claude Code reads the reason from stderr on exit 2. The JSON on
+    # stdout is kept for older callers and the tests.
     (@{ decision = 'block'; reason = $status.Reason } | ConvertTo-Json -Compress)
+    [Console]::Error.WriteLine($status.Reason)
     exit 2
 } catch {
     exit 0

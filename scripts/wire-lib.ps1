@@ -97,9 +97,12 @@ function Assert-GrimdexWireTarget {
 function Install-GrimdexPointers {
     # Wires one project: injects/updates the Grimdex block in every target file.
     # -Mode classic (default): the pointer stanza everywhere.
-    # -Mode agents: AGENTS.md gets the stamped laws block, CLAUDE.md imports it
-    # (@AGENTS.md), the other files redirect to it. $GrimdexPath must then be the real
-    # Grimdex root (the laws are read from its GRIMDEX.md).
+    # -Mode agents: AGENTS.md gets the stamped laws block, the other files redirect to it.
+    # CLAUDE.md is never created: Claude Code reads AGENTS.md natively, and ANY CLAUDE.md in
+    # the folder or above it switches that off. A CLAUDE.md holding only the old Grimdex stub
+    # is removed; one with its own content keeps the @AGENTS.md import, so AGENTS.md still
+    # loads (removing the import would hide it). Origin: recipeinator + victris-arena-bot,
+    # 2026-11-30 ruling. $GrimdexPath must be the real Grimdex root (laws come from GRIMDEX.md).
     param(
         [Parameter(Mandatory)][string]$ProjectDir,
         [Parameter(Mandatory)][string]$GrimdexPath,
@@ -117,12 +120,48 @@ function Install-GrimdexPointers {
     }
     $results = foreach ($file in Get-GrimdexTargetFiles -ProjectDir $ProjectDir) {
         $leaf = Split-Path $file -Leaf
+        if ($Mode -eq 'agents' -and $leaf -eq 'CLAUDE.md') {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { continue }
+            if (Test-GrimdexStubOnly -File $file) {
+                Remove-Item -LiteralPath $file
+                [pscustomobject]@{ file = $file; action = 'removed' }
+                continue
+            }
+        }
         $stanza = if ($Mode -eq 'classic') { $classic }
                   elseif ($leaf -eq 'AGENTS.md') { $laws }
                   else { Get-GrimdexRedirectStanza -File $leaf }
         Set-GrimdexFileBlock -File $file -Stanza $stanza
     }
     return $results
+}
+
+function Test-GrimdexStubOnly {
+    # True when a file holds nothing but one Grimdex block (whitespace aside), i.e. Grimdex
+    # generated all of it and nothing a person wrote would be lost by removing it.
+    param([Parameter(Mandatory)][string]$File)
+    $text = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $File).Path)
+    $pattern = [regex]::Escape($script:GrimdexStartMarker) + '[\s\S]*?' + [regex]::Escape($script:GrimdexEndMarker)
+    if ([regex]::Matches($text, $pattern).Count -ne 1) { return $false }
+    return -not ([regex]::Replace($text, $pattern, '').Trim())
+}
+
+function Find-GrimdexHiddenAgents {
+    # Folders under $DevRoot (and $DevRoot itself) where Claude Code cannot see AGENTS.md:
+    # a CLAUDE.md / .claude/CLAUDE.md / CLAUDE.local.md beside it that does not import it.
+    # Claude reads AGENTS.md only when no such file exists in the folder or above it.
+    param([Parameter(Mandatory)][string]$DevRoot, [string[]]$Exclude = @())
+    $dirs = @(Get-Item -LiteralPath $DevRoot) + @(Get-ChildItem -LiteralPath $DevRoot -Directory | Where-Object Name -notin $Exclude)
+    foreach ($d in $dirs) {
+        if (-not (Test-Path -LiteralPath (Join-Path $d.FullName 'AGENTS.md') -PathType Leaf)) { continue }
+        foreach ($rel in 'CLAUDE.md', (Join-Path '.claude' 'CLAUDE.md'), 'CLAUDE.local.md') {
+            $f = Join-Path $d.FullName $rel
+            if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { continue }
+            if (-not ([System.IO.File]::ReadAllText($f) -match '(?m)^\s*@\.?/?AGENTS\.md\s*$')) {
+                [pscustomobject]@{ project = $d.Name; file = $rel }
+            }
+        }
+    }
 }
 
 function Get-GrimdexProjectId {

@@ -44,8 +44,10 @@ bootstrapped from this playbook alone should need no tribal knowledge.
 
 ## 5. Multi-agent setup
 - Run `pwsh $HOME/dev/Grimdex/scripts/wire-project.ps1 -ProjectDir <dir>` — injects the
-  Grimdex pointer stanza into `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` /
+  Grimdex block into `AGENTS.md` and redirects into `GEMINI.md` / `GROK.md` /
   `.cursorrules` / `.github/copilot-instructions.md` (idempotent; commit on a branch).
+  Agents mode creates **no `CLAUDE.md`**: Claude Code reads `AGENTS.md` natively, and any
+  `CLAUDE.md` in the folder or above it hides `AGENTS.md`. Keep project guidance in `AGENTS.md`.
 - If multiple agents will work the repo, use the **shared-core + registry** pattern
   (anti-drift, proven in baton's `docs/agent-handoffs.md`):
   shared rules live in ONE doc; each model's instruction file *references* it and

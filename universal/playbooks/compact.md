@@ -21,7 +21,18 @@ State the checklist out loud, with specifics:
 6. If anything is NOT yet recorded, say so plainly and fix it **before** compacting.
 7. Only then prompt the human to compact. Saving comes first, always.
 
+## Compactions nobody asked for (automatic and idle)
+Claude Code also compacts on its own: when the context window fills (`auto`), and, with
+`idleCompaction` on (the default; settings key, v2.1.290+), when a session has sat about an
+hour with a large context (200k tokens by default) on the one-hour prompt cache. the operator wants
+idle compaction everywhere (2026-12-06), so the instance pins `"idleCompaction": true` in user
+settings. Neither kind can be blocked safely, so neither gets the closeout above. Instead the
+`auto` snapshot hook saves uncommitted work as a local ref plus a note, and the session is told
+after the compaction (`compact-guard.md`, "Automatic compactions"). If that notice appears,
+the first job of the turn is to report it and get the work committed or restored.
+
 ## After compacting — state report (verify ground truth, then log)
+0. If a "Grimdex saved the unsaved work" notice is in context, report it first.
 1. **Reconcile live state vs memory** — pull the real tracker state (`gh issue list`
    for GitHub projects, else the project's tracker/backlog doc) and compare against
    what the summary/memory *claims*. Surface drift explicitly and fix the stale

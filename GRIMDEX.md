@@ -139,6 +139,7 @@ work without Grimlore. Full brief:
 | Splitting work across models/tools (the labor-split) | `universal/playbooks/labor-split.md` |
 | Teaching a learner as you code (learn mode + taper) | `universal/playbooks/learn-mode.md` |
 | Enforcing save-before-compact (the closeout-guard hook) | `universal/playbooks/compact-guard.md` |
+| Starting a non-trivial code item (small parcel · own worktree · fresh reviewer) | `universal/playbooks/disposable-worktrees.md` |
 | Running the daily consolidation sweep | `universal/playbooks/sweep.md` |
 | Running the weekly KB audit | `universal/playbooks/audit.md` |
 <!-- grimdex:laws:end -->

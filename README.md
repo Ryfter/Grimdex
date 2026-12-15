@@ -53,6 +53,14 @@ A scheduled "librarian" routine keeps it **"aggressively maintained"**.
   conversation compaction while work is uncommitted or unpushed, so context is never
   compressed before the closeout runs. Fail-safe: it only ever blocks on a confirmed
   unsaved-work signal. See [compact-guard.md](universal/playbooks/compact-guard.md).
+- **Disposable worktrees that actually go away.** Each code parcel gets its own git
+  worktree, a throwaway agent and a fresh reviewer. `scripts/worktree_reaper.py` and two
+  Claude Code hooks record which session made each checkout. When that session ends, or
+  its task closes, they remove its checkouts, and a weekly sweep catches the rest. Only a
+  checkout that is clean, merged and unused goes, and its branch is always kept. Every one
+  it keeps comes with the reason: uncommitted files, unmerged commits, local data, a running
+  process, or a scheduled job that uses it. See
+  [disposable-worktrees.md](universal/playbooks/disposable-worktrees.md).
 
 ## Where Grimdex sits — the three-layer ecosystem
 

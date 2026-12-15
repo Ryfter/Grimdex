@@ -58,6 +58,11 @@
     "universal/playbooks/learn-mode.md",
     "universal/playbooks/project-end.md",
     "universal/playbooks/project-start.md",
+    "universal/playbooks/disposable-worktrees.md",
+    "scripts/worktree_reaper.py",
+    "scripts/worktree-claim.py",
+    "scripts/worktree-closeout.py",
+    "scripts/test_worktree_reaper.py",
     "universal/snippets/statusline-quota-sensor.sh",
     "scripts/decision-lease.sh",
     "scripts/test-decision-lease.sh"

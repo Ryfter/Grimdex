@@ -282,7 +282,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -362,18 +362,18 @@
         "zdr": "UNVERIFIED for Command Code routing; confirm retention before sending private-repo contents"
       },
       "offer": {
-        "deal_label": "50% off",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 50.0,
-        "free": false,
         "output_cost": 1.2,
-        "input_cost": 0.3,
         "term": "",
+        "free": false,
+        "deal_label": "50% off",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 50.0,
+        "input_cost": 0.3,
         "coding_index": null
       },
       "trial": {
-        "total": 35,
         "passed": 34,
+        "total": 35,
         "at": "2026-12-10T13:11:05Z",
         "seconds": 73.7
       }
@@ -443,7 +443,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -483,7 +483,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -522,7 +522,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -573,8 +573,8 @@
       "invoke": "cli:cmd",
       "tier": "cheap",
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-10T13:11:05Z",
         "seconds": 73.9
       },
@@ -582,25 +582,25 @@
       "note": "Meta Muse Spark 1.3, Contributor tier (prompts help train the model; the operator approved 2026-10-01: he likes Meta Muse and is happy to contribute). Page indexes: intelligence 48.1 (highest listed, above GPT-5.6 Sol 47.0), coding 75.8. Trial 2026-10-01: 26/26 + 9/9 hidden tests, the best of four models tried, and the fastest (39 s, 44 s); about 2 cents for both tasks.",
       "invoke_args": "cmd -p -m meta/muse-spark-1.3-contributor --yolo -t --no-session --skip-onboarding --no-auto-update   (prompt on stdin)",
       "offer": {
-        "deal_label": "Contributor",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 92.0,
-        "free": false,
         "output_cost": 0.2,
-        "input_cost": 0.1,
         "term": "",
+        "free": false,
+        "deal_label": "Contributor",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 92.0,
+        "input_cost": 0.1,
         "coding_index": null
       }
     },
     "muse-spark-1-2-contributor": {
       "offer": {
-        "deal_label": "Contributor",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 92.0,
-        "free": false,
         "output_cost": 0.2,
-        "input_cost": 0.1,
         "term": "",
+        "free": false,
+        "deal_label": "Contributor",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 92.0,
+        "input_cost": 0.1,
         "coding_index": null
       },
       "note": "Discovered by kes commandcode 2026-10-05: Muse Spark 1.2 Contributor (Meta)",
@@ -612,8 +612,8 @@
       "invoke_args": "cmd -p -m meta/muse-spark-1.2-contributor --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "tier": "cheap",
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-08T13:11:04Z",
         "seconds": 100.5
       },
@@ -684,19 +684,19 @@
     },
     "glyph-cluster": {
       "offer": {
-        "deal_label": "Free",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 100.0,
-        "free": true,
         "output_cost": 0.0,
-        "input_cost": 0.0,
         "term": "while the stealth preview lasts",
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 100.0,
+        "input_cost": 0.0,
         "coding_index": null
       },
       "tier": "cheap",
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-07T13:11:06Z",
         "seconds": 212.3
       },
@@ -739,7 +739,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -796,7 +796,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -833,7 +833,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -869,7 +869,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -899,7 +899,7 @@
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -935,7 +935,7 @@
       "tier": "cheap",
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -971,7 +971,7 @@
       "invoke_args": "cmd -p -m stealth/tinsel-alpha:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -983,8 +983,8 @@
       },
       "note": "Discovered by kes commandcode 2026-12-07: Flint 1.1 (Recursive)",
       "trial": {
-        "total": 35,
         "passed": 26,
+        "total": 35,
         "at": "2026-12-07T13:11:06Z",
         "seconds": 319.8
       },
@@ -994,13 +994,13 @@
         "draft"
       ],
       "offer": {
-        "deal_label": "Free",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 100.0,
-        "free": true,
         "output_cost": 0.0,
-        "input_cost": 0.0,
         "term": "while the free tier lasts",
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 100.0,
+        "input_cost": 0.0,
         "coding_index": null
       },
       "invoke": "cli:cmd",
@@ -1017,20 +1017,20 @@
         "draft"
       ],
       "offer": {
-        "deal_label": "Free",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 100.0,
-        "free": true,
         "output_cost": 0.0,
-        "input_cost": 0.0,
         "term": "while the free tier lasts",
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 100.0,
+        "input_cost": 0.0,
         "coding_index": null
       },
       "invoke": "cli:cmd",
       "invoke_args": "cmd -p -m reflection/beam-contributor:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-08T13:11:04Z",
         "seconds": 93.3
       }
@@ -1046,26 +1046,26 @@
         "draft"
       ],
       "offer": {
-        "deal_label": "Free",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 100.0,
-        "free": true,
         "output_cost": 0.0,
-        "input_cost": 0.0,
         "term": "until 00:00 UTC on December 13",
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 100.0,
+        "input_cost": 0.0,
         "coding_index": null
       },
       "invoke": "cli:cmd",
       "invoke_args": "cmd -p -m subquadratic/subq-savant-1.4 --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-09T13:11:02Z",
         "seconds": 157.7
       },
       "availability": {
         "state": "out",
-        "as_of": "2026-12-12T13:11:05Z",
+        "as_of": "2026-12-14T13:11:06Z",
         "window": "none",
         "source": "atomickestrel",
         "detail": "Command Code promo ended"
@@ -1080,18 +1080,18 @@
       "tier": "cheap",
       "invoke_args": "cmd -p -m stealth/crux-alpha:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "offer": {
-        "deal_label": "Free",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 100.0,
-        "free": true,
         "output_cost": 0.0,
-        "input_cost": 0.0,
         "term": "while the stealth preview lasts",
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 100.0,
+        "input_cost": 0.0,
         "coding_index": null
       },
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-09T13:11:02Z",
         "seconds": 954.0
       },
@@ -1109,18 +1109,18 @@
       "tier": "cheap",
       "invoke_args": "cmd -p -m meta/muse-ember-1.1:free --yolo -t --no-session --skip-onboarding --no-auto-update --max-turns 40   (prompt on stdin)",
       "offer": {
-        "deal_label": "Free",
-        "checked_at": "2026-12-12T13:11:05Z",
-        "deal_percent": 100.0,
-        "free": true,
         "output_cost": 0.0,
-        "input_cost": 0.0,
         "term": "until December 15",
+        "free": true,
+        "deal_label": "Free",
+        "checked_at": "2026-12-14T13:11:06Z",
+        "deal_percent": 100.0,
+        "input_cost": 0.0,
         "coding_index": null
       },
       "trial": {
-        "total": 35,
         "passed": 35,
+        "total": 35,
         "at": "2026-12-09T13:11:02Z",
         "seconds": 69.7
       },

@@ -216,3 +216,24 @@ def test_sweep_leaves_worktrees_outside_root_to_their_tool(env, tmp_path):
     sh(repo, "git", "worktree", "add", "-q", "-b", "o", str(outside), "main")
     wr.main(["--root", str(root), "sweep", "--apply", "--min-idle-hours", "0"])
     assert outside.exists() and registered(repo, outside)
+
+
+def test_claim_takes_only_the_named_checkout_when_the_command_names_one(env):
+    root, repo = env
+    theirs = add_wt(repo, "app-theirs", "theirs")   # another session, same repo, same minute
+    mine = add_wt(repo, "app-named", "named")
+    got = wr.claim_recent("S1", str(repo), root, "git worktree add -b named ../app-named main")
+    assert got == [os.path.realpath(mine)]
+    assert os.path.realpath(theirs) not in wr.load_owners()
+
+
+def test_claim_record_does_not_follow_a_new_checkout_at_the_same_path(env):
+    root, repo = env
+    wt = add_wt(repo, "app-reused", "first")
+    wr.claim_recent("S1", str(repo), root, "git worktree add ../app-reused")
+    sh(repo, "git", "worktree", "remove", str(wt))           # removed by hand, record left behind
+    time.sleep(1.1)
+    add_wt(repo, "app-reused", "second")                      # another session reuses the path
+    assert wr.main(["--root", str(root), "closeout", "--session", "S1", "--apply"]) == 0
+    assert wt.exists() and registered(repo, wt)
+    assert os.path.realpath(wt) not in wr.load_owners()

@@ -404,6 +404,23 @@ def render(rows: list[dict], title: str, apply: bool) -> str:
     return "\n".join(out)
 
 
+def birth(p: Path) -> float:
+    st = p.stat()
+    return getattr(st, "st_birthtime", st.st_ctime)
+
+
+def same_checkout(path: str, rec: dict) -> bool:
+    """True if the checkout at `path` is the one the record was made for: a new worktree
+    later created at the same path has a new git admin dir (security audit lead, v0.12.0)."""
+    if "admin_born" not in rec:
+        return True  # records made before this check: path is all we have
+    ad = admin_dir(path)
+    try:
+        return ad is not None and os.path.realpath(ad) == os.path.realpath(rec.get("admin") or "") and abs(birth(ad) - rec["admin_born"]) < 1
+    except OSError:
+        return False
+
+
 def common_dir(path: str) -> Path | None:
     r = git(path, "rev-parse", "--path-format=absolute", "--git-common-dir")
     return Path(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else None
@@ -423,15 +440,14 @@ def claim_recent(session: str, cwd: str, root: Path, command: str = "", window_s
     if c:
         commons.add(c)
     owners = load_owners()
-    claimed = []
+    named, same_repo = [], []
     for cd in commons:
         wdir = cd / "worktrees"
         if not wdir.is_dir():
             continue
         for ad in wdir.iterdir():
             try:
-                st = ad.stat()
-                born = getattr(st, "st_birthtime", st.st_ctime)
+                born = birth(ad)
                 if now - born > window_s:
                     continue
                 gitfile = Path((ad / "gitdir").read_text().strip())
@@ -440,11 +456,17 @@ def claim_recent(session: str, cwd: str, root: Path, command: str = "", window_s
             wt = os.path.realpath(gitfile.parent)
             if wt in owners:
                 continue
-            named = re.search(re.escape(Path(wt).name) + r"(?![\w.-])", command) is not None
-            if os.path.realpath(cd) != own_repo and not named:
-                continue
-            owners[wt] = {"task": None, "session": session, "claimed_at": int(now), "auto": True}
-            claimed.append(wt)
+            if re.search(re.escape(Path(wt).name) + r"(?![\w.-])", command):
+                named.append((wt, ad, born))
+            elif os.path.realpath(cd) == own_repo:
+                same_repo.append((wt, ad, born))
+    # A command that names its checkout claims only that one; the same-repo fallback is
+    # for paths built from variables (security audit lead, v0.12.0).
+    claimed = []
+    for wt, ad, born in (named or same_repo):
+        owners[wt] = {"task": None, "session": session, "claimed_at": int(now), "auto": True,
+                      "admin": str(ad), "admin_born": born}
+        claimed.append(wt)
     if claimed:
         save_owners(owners)
     return claimed
@@ -456,7 +478,9 @@ def cmd_claim(a) -> int:
         print(f"not a linked worktree: {path}", file=sys.stderr)
         return 2
     owners = load_owners()
-    owners[path] = {"task": a.task, "session": a.session, "claimed_at": int(time.time())}
+    ad = admin_dir(path)
+    owners[path] = {"task": a.task, "session": a.session, "claimed_at": int(time.time()),
+                    "admin": str(ad) if ad else None, "admin_born": birth(ad) if ad else None}
     save_owners(owners)
     print(f"claimed {path} for {a.task or a.session}")
     return 0
@@ -469,8 +493,10 @@ def cmd_closeout(a, root: Path) -> int:
     if not paths:
         print(f"no worktrees owned by {a.task or a.session}")
         return 0
-    rows = by_paths(paths, root)
-    gone = set(paths) - {os.path.realpath(w["worktree"]) for w in rows}
+    stale = [p for p in paths if Path(p).exists() and not same_checkout(p, owners[p])]
+    paths = [p for p in paths if p not in stale]
+    rows = by_paths(paths, root) if paths else []
+    gone = (set(paths) - {os.path.realpath(w["worktree"]) for w in rows}) | set(stale)
     if gone:  # removed by hand already: forget them
         for p in gone:
             owners.pop(p, None)
